@@ -7,9 +7,18 @@ Desenvolvida e mantida pelo setor de Tecnologia da Informação de Mafra.
 
 ### 1. Clonar o repositório
 ```bash
-git clone https://github.com/IgorRend/WPSaas.git
-cd WPSaas
+git clone https://github.com/IgorRend/PREFZAP.git
+cd PREFZAP
 ```
+
+### 1.1. Baixar o zapo-js na pasta `ZAPO/`
+A pasta `ZAPO/` **não está neste repositório**: é o projeto
+[vinikjkkj/zapo](https://github.com/vinikjkkj/zapo), usado pelo backend via
+`file:../ZAPO`. Baixe-o na raiz e compile antes de instalar o backend:
+```bash
+git clone https://github.com/vinikjkkj/zapo.git ZAPO
+```
+(ou rode `node scripts/zapo-autoupdate.mjs`, que baixa a última release.)
 
 ### 2. Instalar dependências (frontend e backend)
 O repositório contém os *lockfiles* (`package-lock.json`), garantindo uma árvore de
@@ -25,13 +34,9 @@ npm install
 ```
 
 ### 3. Banco de dados e variáveis de ambiente
-O banco SQLite (`backend/prisma/dev.db`) **não está no `.gitignore`** e é versionado
-propositalmente, para que a nova instância tenha as mesmas configurações, mensagens e
-conexões locais prévias.
-- Renomeie `backend/.env.example` para `backend/.env` (se ainda não estiver) e ajuste
-  os segredos se necessário (a maioria já vem com padrão para desenvolvimento local).
-- Não é necessário rodar `npx prisma db seed`, a menos que queira resetar o banco —
-  o `dev.db` já carrega o estado anterior.
+O banco (`dev.db`), as sessões do WhatsApp e os arquivos `.env` **não são versionados**.
+- Copie `backend/.env.example` para `backend/.env` e defina os segredos.
+- Crie o banco com `npx prisma migrate deploy` e `npx prisma db seed` (em `backend/`).
 
 ### 4. Iniciar os servidores
 Abra dois terminais na raiz:
