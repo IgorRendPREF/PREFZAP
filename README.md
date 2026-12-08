@@ -7,7 +7,7 @@ Desenvolvida e mantida pelo setor de Tecnologia da Informação de Mafra.
 
 ### 1. Clonar o repositório
 ```bash
-git clone https://github.com/IgorRend/PREFZAP.git
+git clone https://github.com/IgorRendPREF/PREFZAP.git
 cd PREFZAP
 ```
 
